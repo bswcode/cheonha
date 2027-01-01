@@ -1,3 +1,7 @@
+Pretendard: Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard), with Reserved Font Name Pretendard. SIL Open Font License 1.1
+
+Galmuri:
+
 Copyright &copy; 2019–2025 Lee Minseo (quiple@quiple.dev)
 
 This font software is licensed under the SIL Open Font License, Version 1.1.
