@@ -3320,7 +3320,7 @@ Object.assign(FCP,{거한:[50,34,29],맹장:[62,41,30],흉장:[53,42,29],괴장:
 /* ───────── 황금 궁전 ─────────
    땅이 바뀔 때 천 번에 한 번, 다음 전장 대신 열린다. 금으로 빚은 신하 열다섯이 서 있다가 다가가면 깨어나고, 하나마다 신화 장비를 떨군다 */
 /* 한 번 옮길 때 한 번만 뽑는다. 황금 궁전 0.1%, 황실 보물고 0.5%, 대장간 2%, 나머지는 다음 전장 */
-const HTY={p:{p:.001,n:15,nm:'황금 궁전',a:'천 번에 한 번',c:'금으로 빚은 신하들이 보물을 지킨다',foe:'황금 신하',gem:'#ffd84a'},v:{p:.005,n:8,nm:'황실 보물고',a:'이백 번에 한 번',c:'옥으로 빚은 위병이 전설과 신화를 지킨다',foe:'옥 위병',gem:'#7ff0e0'},s:{p:.02,n:8,nm:'버려진 대장간',a:'쉰 번에 한 번',c:'무쇠 일꾼들이 제련석을 지킨다',foe:'무쇠 일꾼',gem:'#ffb060'}},hty=()=>HTY[F?.hall?.ty]?F.hall.ty:'p';
+const HTY={p:{p:.001,n:15,nm:'황금 궁전',a:'확률 등장',c:'금으로 빚은 신하들이 보물을 지킨다',foe:'황금 신하',gem:'#ffd84a'},v:{p:.005,n:8,nm:'황실 보물고',a:'확률 등장',c:'옥으로 빚은 위병이 전설과 신화를 지킨다',foe:'옥 위병',gem:'#7ff0e0'},s:{p:.02,n:8,nm:'버려진 대장간',a:'확률 등장',c:'무쇠 일꾼들이 제련석을 지킨다',foe:'무쇠 일꾼',gem:'#ffb060'}},hty=()=>HTY[F?.hall?.ty]?F.hall.ty:'p';
 function hallRoll(ch){const k=SV.ng+'/'+ch;if(SV.bn?.c!=k){let r=Math.random(),t='';for(const i in HTY)if(!t&&(r-=HTY[i].p)<0)t=i;SV.bn={c:k,t};save()}return SV.bn.t}
 /* 보물고는 옥빛, 대장간은 무쇠빛 */
 const hue=(h,t)=>{if(t=='p'||h[0]!='#')return h;const[r,g,b]=hx(h),q=v=>clamp(round(v),0,255).toString(16).padStart(2,'0');if(t=='v')return'#'+q(b*.75+g*.12)+q(g*.62+r*.3)+q(r*.72+b*.3);const l=r*.35+g*.5+b*.15,k=l>150?1:0;return'#'+q(l*.72+k*46)+q(l*.66+k*8)+q(l*.66-k*30)};
@@ -3959,7 +3959,7 @@ window.dowon={elOne,talk,NPC,draw,riftP,rEnv,rfTick,RENV,EVS,evEnd,evTick,HTY,ha
 </script>
 <script>
 /* 앱: 새 버전 확인과 홈 화면 안내 */
-(()=>{const V='27.01.01.1657',H=document.getElementById('hint'),app=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;let nw=false,last=0;
+(()=>{const V='27.01.01.1701',H=document.getElementById('hint'),app=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;let nw=false,last=0;
  if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
  const hint=()=>{H.textContent=app?'버전 '+V:ios?'공유 버튼 → "홈 화면에 추가"를 하면 전체화면으로 열려요':/android/i.test(navigator.userAgent)?'메뉴 → "홈 화면에 추가"를 하면 앱처럼 열려요':'버전 '+V;if(off)H.textContent=(app?'':H.textContent+' · ')+'인터넷 없이도 열려요 ✓'+(app?' 버전 '+V:'')};let off=0;hint();
